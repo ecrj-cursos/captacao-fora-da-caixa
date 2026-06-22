@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Captação Fora da Caixa — Nonada & Conquista Repórter</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --red:      #D01C1C;
+    --navy:     #1B2040;
+    --offwhite: #F7F5F2;
+    --white:    #FFFFFF;
+    --gray:     #6B7280;
+    --lightgray:#E8E6E3;
+    --accent:   #F5C842;
+    --font-display: 'Syne', sans-serif;
+    --font-body:    'Inter', sans-serif;
+    --radius: 6px;
+    --max: 900px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); background: var(--white); color: var(--navy); line-height: 1.6; }
+
+  .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  .btn {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    border: none;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(208,28,28,0.25); }
+  .btn-primary        { background: var(--red); color: var(--white); }
+  .btn-white          { background: var(--white); color: var(--navy); }
+  .btn-outline-white  { background: transparent; color: var(--white); border: 2px solid var(--white); }
+  .btn-secondary      { background: transparent; color: var(--red); border: 2px solid var(--red); }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy);
+    padding: 14px 24px;
+  }
+  nav .container { display: flex; align-items: center; justify-content: space-between; }
+  .nav-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .nav-title span {
+    color: var(--accent);
+  }
+  nav .btn { padding: 10px 22px; font-size: 0.82rem; }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    padding: 80px 24px 90px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -120px; right: -120px;
+    width: 480px; height: 480px;
+    background: var(--red);
+    border-radius: 50%;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -80px;
+    width: 320px; height: 320px;
+    background: var(--accent);
+    border-radius: 50%;
+    opacity: 0.06;
+    pointer-events: none;
+  }
+
+  /* logos + apresentam */
+  .hero-orgs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 6px;
+  }
+  .hero-orgs img { height: 38px; width: auto; filter: brightness(0) invert(1); opacity: 0.8; }
+  .hero-orgs .plus {
+    color: rgba(255,255,255,0.4);
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .hero-apresentam {
+    color: rgba(255,255,255,0.45);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-family: var(--font-display);
+    margin-bottom: 28px;
+  }
+
+  /* nome do curso */
+  .hero-curso-label {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 6px;
+  }
+  .hero-curso-nome {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    line-height: 1.05;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .hero-curso-sub {
+    font-family: var(--font-display);
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    font-weight: 600;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 32px;
+  }
+
+  /* headline */
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.7rem, 4vw, 2.6rem);
+    line-height: 1.15;
+    color: var(--white);
+    max-width: 720px;
+    margin: 0 auto 20px;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.72);
+    max-width: 640px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .badge {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--white);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 0.87rem;
+    display: flex; align-items: center; gap: 7px;
+  }
+
+  /* SECTIONS */
+  section { padding: 80px 24px; }
+  section.alt  { background: var(--offwhite); }
+  section.dark { background: var(--navy); color: var(--white); }
+
+  .section-label {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--red);
+    border-left: 3px solid var(--red);
+    padding-left: 10px;
+    margin-bottom: 16px;
+  }
+  section.dark .section-label { color: var(--accent); border-color: var(--accent); }
+
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  /* DOR — coluna única, caixa azul abaixo */
+  .dor-text { max-width: 700px; }
+  .dor-text p { color: #374151; line-height: 1.75; margin-bottom: 16px; }
+  .dor-text strong { color: var(--navy); }
+
+  .dor-destaque {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 40px 36px 36px;
+    position: relative;
+    margin-top: 32px;
+    max-width: 700px;
+  }
+  .dor-destaque::before {
+    content: '"';
+    font-family: var(--font-display);
+    font-size: 5rem;
+    color: var(--red);
+    line-height: 1;
+    position: absolute; top: 12px; left: 28px;
+    opacity: 0.55;
+  }
+  .dor-destaque p {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.55;
+    padding-top: 32px;
+  }
+
+  /* MÓDULOS */
+  .modulos-intro {
+    max-width: 680px;
+    color: rgba(255,255,255,0.72);
+    margin-bottom: 44px;
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+  .modulo-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .modulo-header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 22px 28px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .modulo-header:hover { background: rgba(255,255,255,0.04); }
+  .modulo-num { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--red); min-width: 44px; line-height: 1; }
+  .modulo-title { flex: 1; }
+  .modulo-title h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--white); }
+  .modulo-title small { color: rgba(255,255,255,0.4); font-size: 0.82rem; }
+  .modulo-toggle { color: rgba(255,255,255,0.4); font-size: 1.3rem; transition: transform 0.25s; line-height: 1; }
+  .modulo-card.open .modulo-toggle { transform: rotate(45deg); color: var(--accent); }
+  .modulo-body { display: none; padding: 0 28px 24px 88px; border-top: 1px solid rgba(255,255,255,0.07); }
+  .modulo-card.open .modulo-body { display: block; }
+  .modulo-body ul { list-style: none; padding-top: 16px; }
+  .modulo-body li { color: rgba(255,255,255,0.7); font-size: 0.93rem; padding: 5px 0; display: flex; gap: 10px; }
+  .modulo-body li::before { content: '✔'; color: var(--accent); flex-shrink: 0; margin-top: 1px; font-size: 0.8rem; }
+
+  /* PARA QUEM */
+  .paraquem-list { margin-top: 32px; display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px; }
+  .paraquem-item {
+    background: var(--white);
+    border: 1px solid var(--lightgray);
+    border-left: 4px solid var(--red);
+    border-radius: 6px;
+    padding: 18px 22px;
+    color: #374151;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .paraquem-cta { text-align: center; }
+
+  /* QUEM REALIZA */
+  .realiza-texto { color: #374151; line-height: 1.75; max-width: 700px; margin-bottom: 12px; }
+  .realiza-sub { color: #374151; line-height: 1.75; max-width: 700px; margin-bottom: 44px; }
+  .realiza-mentores-label { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--navy); margin-bottom: 20px; }
+
+  .mentor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 44px; }
+  @media(max-width:640px){ .mentor-grid { grid-template-columns: 1fr; } }
+
+  .mentor-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 0 0 28px 0;
+    border: 1px solid var(--lightgray);
+    border-top: 4px solid var(--red);
+    overflow: hidden;
+  }
+  .mentor-photo {
+    width: 100%;
+    height: 200px;
+    background: var(--lightgray);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .mentor-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .mentor-photo .photo-placeholder {
+    color: #9CA3AF;
+    font-size: 0.82rem;
+    font-style: italic;
+    text-align: center;
+    padding: 16px;
+  }
+  .mentor-card-body { padding: 0 24px; }
+  .mentor-name { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; margin-bottom: 4px; color: var(--navy); }
+  .mentor-org  { font-size: 0.78rem; color: var(--red); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 12px; }
+  .mentor-card p { font-size: 0.9rem; color: #4B5563; line-height: 1.65; }
+  .mentor-card .bio-placeholder { color: #9CA3AF; font-style: italic; font-size: 0.88rem; }
+
+  .orgs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media(max-width:640px){ .orgs-grid { grid-template-columns: 1fr; } }
+  .org-card { display: flex; align-items: center; justify-content: center; background: var(--navy); border-radius: 8px; padding: 24px; }
+  .org-card img { height: 40px; width: auto; filter: brightness(0) invert(1); opacity: 0.85; }
+
+  /* INVESTIMENTO */
+  .invest-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+  @media(max-width:620px){ .invest-wrap { grid-template-columns: 1fr; } }
+
+  .invest-card { border-radius: 8px; padding: 36px 32px; text-align: center; }
+  .invest-card.main { background: var(--navy); color: var(--white); }
+  .invest-card.bolsa { background: var(--offwhite); border: 2px solid var(--lightgray); color: var(--navy); }
+
+  .invest-tag {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--red);
+    color: var(--white);
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+
+  /* parcelado — destaque principal */
+  .invest-price-main {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 2.8rem;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .invest-desc-main { font-size: 0.95rem; color: rgba(255,255,255,0.6); margin-bottom: 24px; }
+
+  .invest-divider { border: none; border-top: 1px solid rgba(255,255,255,0.12); margin: 24px 0; }
+
+  /* à vista — menor */
+  .invest-price-secondary {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 4px;
+  }
+  .invest-desc-secondary { font-size: 0.82rem; color: rgba(255,255,255,0.45); margin-bottom: 20px; }
+
+  .invest-card .btn { width: 100%; text-align: center; margin-bottom: 10px; display: block; }
+  .invest-card .btn:last-child { margin-bottom: 0; }
+  .invest-card h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; margin-bottom: 12px; }
+  .invest-card p { font-size: 0.9rem; line-height: 1.65; margin-bottom: 24px; color: #374151; }
+
+  /* FAQ */
+  .faq-list { margin-top: 40px; }
+  .faq-item { border-bottom: 1px solid var(--lightgray); padding: 20px 0; }
+  .faq-q { font-family: var(--font-display); font-weight: 700; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--navy); }
+  .faq-q:hover { color: var(--red); }
+  .faq-chevron { transition: transform 0.2s; font-size: 1rem; flex-shrink: 0; }
+  .faq-item.open .faq-chevron { transform: rotate(180deg); }
+  .faq-a { display: none; padding-top: 12px; color: #4B5563; font-size: 0.93rem; line-height: 1.7; }
+  .faq-item.open .faq-a { display: block; }
+  .faq-a a { color: var(--red); font-weight: 600; text-decoration: none; }
+  .faq-cta { text-align: center; margin-top: 52px; }
+
+  /* DÚVIDAS */
+  .duvidas { background: var(--navy); text-align: center; padding: 52px 24px; }
+  .duvidas h2 { color: var(--white); font-size: clamp(1.2rem, 2.5vw, 1.6rem); margin-bottom: 16px; }
+  .duvidas p { color: rgba(255,255,255,0.65); font-size: 0.95rem; }
+  .duvidas a { color: var(--accent); font-weight: 600; text-decoration: none; }
+
+  /* FOOTER */
+  footer { background: var(--navy); padding: 48px 24px 32px; border-top: 1px solid rgba(255,255,255,0.07); }
+  .footer-inner { max-width: var(--max); margin: 0 auto; }
+  .footer-realiza { color: rgba(255,255,255,0.3); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-family: var(--font-display); margin-bottom: 16px; }
+  .footer-logos { display: flex; align-items: center; gap: 24px; margin-bottom: 16px; flex-wrap: wrap; }
+  .footer-logos img { height: 34px; width: auto; filter: brightness(0) invert(1); opacity: 0.65; transition: opacity 0.15s; }
+  .footer-logos img:hover { opacity: 1; }
+  .footer-tagline { color: rgba(255,255,255,0.45); font-size: 0.88rem; margin-bottom: 28px; line-height: 1.6; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 32px; }
+  .footer-links a { color: rgba(255,255,255,0.45); font-size: 0.88rem; text-decoration: none; transition: color 0.15s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-copy { color: rgba(255,255,255,0.2); font-size: 0.78rem; border-top: 1px solid rgba(255,255,255,0.07); padding-top: 24px; }
+
+  /* RESPONSIVE */
+  @media(max-width:640px){
+    section { padding: 60px 20px; }
+    .hero { padding: 60px 20px 70px; }
+    nav .btn { display: none; }
+    .modulo-body { padding-left: 28px; }
+    .invest-card { padding: 28px 22px; }
+  }
+  @media(prefers-reduced-motion: reduce){
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <div class="nav-title">
+      <span>Captação Fora da Caixa</span>
+    </div>
+    <a href="#investimento" class="btn btn-primary">Garantir vaga</a>
+  </div>
+</nav>
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="container">
+
+    <!-- logos + apresentam -->
+    <div class="hero-orgs">
+      <img src="logo-nonada.png" alt="Nonada Jornalismo" />
+      <span class="plus">+</span>
+      <img src="logo-conquista.png" alt="Conquista Repórter" />
+    </div>
+    <p class="hero-apresentam">apresentam</p>
+
+    <!-- nome do curso -->
+    <p class="hero-curso-label">Curso</p>
+    <p class="hero-curso-nome">Captação Fora da Caixa</p>
+    <p class="hero-curso-sub">como jornalistas podem acessar leis de incentivo à cultura</p>
+
+    <!-- headline -->
+    <h1>Seu jornalismo pode virar projeto cultural e captar recursos via leis de incentivo!</h1>
+    <p class="hero-sub">Aprenda a traduzir sua produção jornalística em projetos culturais com alto potencial de captação e amplie a sustentabilidade financeira do seu trabalho através da PNAB, Lei Rouanet e outros mecanismos de fomento cultural.</p>
+
+    <div class="hero-badges">
+      <div class="badge">📅 Aulas online e ao vivo — 4, 6 e 11 de agosto</div>
+      <div class="badge">⏱️ 9 horas de formação com certificado</div>
+      <div class="badge">🎥 Gravações disponíveis para inscritos</div>
+      <div class="badge">📩 Feedback personalizado para projetos enviados até 2 semanas após o curso</div>
+    </div>
+
+    <a href="#investimento" class="btn btn-primary">Quero garantir minha vaga</a>
+
+  </div>
+</section>
+
+<!-- 2. A DOR -->
+<section class="alt">
+  <div class="container">
+    <div class="section-label">O problema</div>
+    <h2>O jornalismo precisa de novas formas de financiamento</h2>
+    <div class="dor-text">
+      <p>Se você trabalha com jornalismo, produção de conteúdo ou reportagem autoral, provavelmente já enfrentou desafios para financiar seus projetos e pautas. Mas existe um universo de financiamento que boa parte dos jornalistas nunca explorou: <strong>as leis de incentivo à cultura.</strong></p>
+      <p>Sua produção jornalística pode virar uma websérie, um documentário, uma exposição fotográfica ou até mesmo uma publicação literária. E tudo isso pode ser financiado por leis como a Rouanet e a Aldir Blanc 2, recursos que, na maioria das vezes, vão para quem já está de olho nesse mercado.</p>
+    </div>
+    <div class="dor-destaque">
+      <p>A pergunta não é se o seu trabalho tem valor cultural. A pergunta é: você sabe como transformar esse valor em um projeto financiável?</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. O QUE VOCÊ VAI APRENDER -->
+<section class="dark">
+  <div class="container">
+    <div class="section-label">O que você vai aprender</div>
+    <h2>Em três encontros, você vai aprender a percorrer todo o ciclo de um projeto incentivado: da concepção à prestação de contas.</h2>
+
+    <div class="modulo-card open" id="m1">
+      <div class="modulo-header" onclick="toggleModulo('m1')">
+        <div class="modulo-num">01</div>
+        <div class="modulo-title">
+          <h3>Da pauta ao projeto cultural</h3>
+          <small>Módulo 1 · 4 de agosto</small>
+        </div>
+        <div class="modulo-toggle">+</div>
+      </div>
+      <div class="modulo-body">
+        <ul>
+          <li>Como identificar o potencial cultural de produtos jornalísticos</li>
+          <li>Quais formatos podem ser financiados</li>
+          <li>Como funcionam as principais leis e programas de incentivo</li>
+          <li>Onde encontrar oportunidades de captação</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="modulo-card" id="m2">
+      <div class="modulo-header" onclick="toggleModulo('m2')">
+        <div class="modulo-num">02</div>
+        <div class="modulo-title">
+          <h3>Construindo propostas com alto potencial de aprovação</h3>
+          <small>Módulo 2 · 6 de agosto</small>
+        </div>
+        <div class="modulo-toggle">+</div>
+      </div>
+      <div class="modulo-body">
+        <ul>
+          <li>Estrutura completa de um projeto</li>
+          <li>Construção de metas, objetivos, descrição e cronograma</li>
+          <li>Planejamento de acessibilidade e comunicação</li>
+          <li>Elaboração de orçamento e precificação</li>
+          <li>Organização de portfólio e ficha técnica</li>
+          <li>Particularidades da Lei Rouanet</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="modulo-card" id="m3">
+      <div class="modulo-header" onclick="toggleModulo('m3')">
+        <div class="modulo-num">03</div>
+        <div class="modulo-title">
+          <h3>Captação, execução e prestação de contas</h3>
+          <small>Módulo 3 · 11 de agosto</small>
+        </div>
+        <div class="modulo-toggle">+</div>
+      </div>
+      <div class="modulo-body">
+        <ul>
+          <li>Como buscar patrocinadores</li>
+          <li>Noções fundamentais de produção executiva</li>
+          <li>Comprovação de metas e resultados</li>
+          <li>Contrapartidas de comunicação e imagem</li>
+          <li>Boas práticas para prestação de contas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PARA QUEM -->
+<section>
+  <div class="container">
+    <div class="section-label">Para quem é</div>
+    <h2>Esta formação foi criada para você que…</h2>
+    <div class="paraquem-list">
+      <div class="paraquem-item">É gestor(a) e/ou profissional de captação de recursos em organizações de comunicação e quer abrir novas frentes de financiamento;</div>
+      <div class="paraquem-item">É repórter freelancer e quer desenvolver projetos próprios, com mais autonomia e sustentabilidade financeira;</div>
+      <div class="paraquem-item">Já tem uma ideia de projeto mas não sabe como estruturá-lo para captar recursos;</div>
+      <div class="paraquem-item">Quer entender, na prática, como funcionam a Lei Rouanet e a Lei Aldir Blanc 2;</div>
+    </div>
+    <div class="paraquem-cta">
+      <a href="#investimento" class="btn btn-primary">Acessar agora</a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. QUEM REALIZA -->
+<section class="alt">
+  <div class="container">
+    <div class="section-label">Quem realiza</div>
+    <h2>Uma parceria entre quem entende de jornalismo e de captação</h2>
+    <p class="realiza-texto">Aprenda com organizações que vivenciam na prática os desafios e oportunidades da sustentabilidade financeira no jornalismo independente.</p>
+    <p class="realiza-sub">O Conquista Repórter e o Nonada Jornalismo se uniram para oferecer essa formação a partir de experiências reais como organizações que já navegam pelo universo das leis de incentivo à cultura, aplicando essas estratégias ao próprio jornalismo que produzem.</p>
+
+    <p class="realiza-mentores-label">Conheça os mentores:</p>
+    <div class="mentor-grid">
+
+      <!-- Thaís primeiro -->
+      <div class="mentor-card">
+        <div class="mentor-photo">
+          <span class="photo-placeholder">Foto a ser inserida</span>
+        </div>
+        <div class="mentor-card-body">
+          <div class="mentor-name">Thaís Seganfredo</div>
+          <div class="mentor-org">Nonada Jornalismo</div>
+          <p class="bio-placeholder">Bio a ser inserida.</p>
+        </div>
+      </div>
+
+      <!-- Afonso depois -->
+      <div class="mentor-card">
+        <div class="mentor-photo">
+          <span class="photo-placeholder">Foto a ser inserida</span>
+        </div>
+        <div class="mentor-card-body">
+          <div class="mentor-name">Afonso Ribas</div>
+          <div class="mentor-org">Conquista Repórter</div>
+          <p>Jornalista e produtor cultural com experiência em gestão de projetos e captação de recursos no Conquista Repórter, onde atua como diretor de operações e desenvolvimento institucional, e em diferentes entidades culturais. Integra o Coletivo POC e a Associação do Setor Audiovisual do Sudoeste Baiano (SASB) e atuou por mais de cinco anos como assistente de desenvolvimento institucional no Programa NEOJIBA (Núcleos Estaduais de Orquestras Juvenis e Infantis da Bahia), prestando serviços de assessoria em produção cultural e mobilização de recursos.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="orgs-grid">
+      <div class="org-card"><img src="logo-nonada.png" alt="Nonada Jornalismo" /></div>
+      <div class="org-card"><img src="logo-conquista.png" alt="Conquista Repórter" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. INVESTIMENTO -->
+<section id="investimento">
+  <div class="container">
+    <div class="section-label">Investimento</div>
+    <h2>Invista no próximo passo para financiar seus projetos jornalísticos.</h2>
+    <div class="invest-wrap">
+
+      <!-- card principal: parcelado em destaque, à vista menor -->
+      <div class="invest-card main">
+        <div class="invest-tag">Parcelado</div>
+        <div class="invest-price-main">Até 10x de R$&nbsp;89,70</div>
+        <div class="invest-desc-main">via Sympla</div>
+        <a href="#" class="btn btn-primary">Quero parcelar</a>
+
+        <hr class="invest-divider"/>
+
+        <div class="invest-tag">À vista</div>
+        <div class="invest-price-secondary">R$&nbsp;800</div>
+        <div class="invest-desc-secondary">pagamento fora do Sympla, com desconto</div>
+        <a href="#" class="btn btn-outline-white">Quero valor à vista com desconto</a>
+      </div>
+
+      <!-- bolsas -->
+      <div class="invest-card bolsa">
+        <div class="invest-tag">Bolsas Afirmativas</div>
+        <h3>5 bolsas integrais</h3>
+        <p>Para esta primeira turma, o Nonada Jornalismo e o Conquista Repórter oferecem ainda 5 bolsas integrais para pessoas negras, indígenas e trans, concedidas por ordem de inscrição.</p>
+        <a href="#" class="btn btn-primary">Quero me candidatar a uma bolsa</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 7. FAQ -->
+<section class="alt">
+  <div class="container">
+    <div class="section-label">FAQ</div>
+    <h2>Perguntas Frequentes</h2>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Preciso ter experiência com leis de incentivo?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-a">Não. O curso foi pensado para quem está começando e também para quem já atua com projetos incentivados.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Preciso ter CNPJ ou ser de uma organização para participar?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-a">Não. O curso é voltado tanto para gestores e jornalistas vinculados a organizações de mídia quanto para repórteres freelancers que querem desenvolver projetos próprios.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          E se eu não puder assistir às aulas ao vivo?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-a">Todas as aulas serão gravadas e disponibilizadas para as pessoas inscritas.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Receberei certificado?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-a">Sim.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Como funciona o parcelamento?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-a">O valor de R$&nbsp;897,00 pode ser parcelado via Sympla. Para pagamento à vista de R$&nbsp;800,00, fora do Sympla, <a href="#">clique aqui</a>.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          O feedback do meu projeto está incluído no valor do curso?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-a">Sim. Quem enviar seu projeto até duas semanas após o término do curso recebe feedback personalizado, além de suporte por e-mail nesse período.</div>
+      </div>
+    </div>
+    <div class="faq-cta">
+      <a href="#investimento" class="btn btn-primary">Quero garantir minha vaga</a>
+    </div>
+  </div>
+</section>
+
+<!-- 8. DÚVIDAS -->
+<section class="duvidas">
+  <div class="container">
+    <h2>Ainda está em dúvida ou necessita de ajuda?</h2>
+    <p>Fale diretamente conosco através dos e-mails: <a href="mailto:">___________________</a></p>
+  </div>
+</section>
+
+<!-- 9. FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <p class="footer-realiza">Realização</p>
+    <div class="footer-logos">
+      <a href="https://nonada.jor.br" target="_blank"><img src="logo-nonada.png" alt="Nonada Jornalismo" /></a>
+      <a href="https://conquistareporter.com.br" target="_blank"><img src="logo-conquista.png" alt="Conquista Repórter" /></a>
+    </div>
+    <p class="footer-tagline">Jornalismo independente que pensa sustentabilidade, formação e futuro.</p>
+    <div class="footer-links">
+      <a href="https://nonada.jor.br" target="_blank">Acesse o Nonada Jornalismo</a>
+      <a href="https://conquistareporter.com.br" target="_blank">Acesse o Conquista Repórter</a>
+    </div>
+    <p class="footer-copy">© 2025 Nonada Jornalismo &amp; Conquista Repórter. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+  function toggleModulo(id) {
+    document.getElementById(id).classList.toggle('open');
+  }
+  function toggleFaq(el) {
+    el.parentElement.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
